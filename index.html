@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PIMENTA Estudios | Alquiler de estudio fotográfico en Congreso, CABA</title>
   <meta name="description" content="Alquiler de estudio fotográfico con luz natural en Congreso, CABA (Av. Callao 194). Una sola tarifa con todo incluido: 150 m², 5 m de altura, equipos, infinito, mobiliario y asistencia. Reservá online.">
-  <link rel="canonical" href="https://nadiaberendorf-coder.github.io/pimenta-web/">
+  <link rel="canonical" href="https://pimentaestudios.com/">
   <meta name="theme-color" content="#F7F5F1">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/favicon.png">
@@ -16,8 +16,8 @@
   <meta property="og:site_name" content="PIMENTA Estudios">
   <meta property="og:title" content="PIMENTA Estudios | Alquiler de estudio fotográfico en Congreso, CABA">
   <meta property="og:description" content="Una sola tarifa, todo incluido: 150 m² con luz natural, equipos, infinito, mobiliario y asistencia. Av. Callao 194, CABA.">
-  <meta property="og:url" content="https://nadiaberendorf-coder.github.io/pimenta-web/">
-  <meta property="og:image" content="https://nadiaberendorf-coder.github.io/pimenta-web/fotos/compartir.jpg">
+  <meta property="og:url" content="https://pimentaestudios.com/">
+  <meta property="og:image" content="https://pimentaestudios.com/fotos/compartir.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Espacio de PIMENTA Estudios con piso de madera, ventanales y luz natural">
@@ -30,9 +30,9 @@
     "@type": "LocalBusiness",
     "name": "PIMENTA Estudios",
     "description": "Alquiler de estudio fotográfico por hora con luz natural. Una sola tarifa con todo incluido: estudio completo, equipos, infinito, mobiliario y asistencia.",
-    "url": "https://nadiaberendorf-coder.github.io/pimenta-web/",
-    "image": "https://nadiaberendorf-coder.github.io/pimenta-web/fotos/compartir.jpg",
-    "logo": "https://nadiaberendorf-coder.github.io/pimenta-web/img/logo-negro.png",
+    "url": "https://pimentaestudios.com/",
+    "image": "https://pimentaestudios.com/fotos/compartir.jpg",
+    "logo": "https://pimentaestudios.com/img/logo-negro.png",
     "hasMap": "https://maps.app.goo.gl/WNk3tJEqBnYM6PEH6",
     "sameAs": ["https://www.instagram.com/pimentaestudios/"],
     "telephone": "+5491124845148",
@@ -637,8 +637,8 @@
     <p class="cab-texto">Ferias, showrooms, cenas privadas, talleres, cumpleaños, casamientos. Sonido, luces RGB, vajilla, barra y asistencia ya están. Presupuesto a medida.</p>
   </header>
   <div class="ev-teaser">
-    <a class="ev-teaser-foto ev-teaser-vacia" href="eventos.html" aria-label="Ver la página de eventos">
-      <span class="completar">[completar: foto de un evento real]</span>
+    <a class="ev-teaser-foto" href="eventos.html" aria-label="Ver la página de eventos">
+      <img src="fotos/espacio-1-tiro.jpg" alt="Espacio I de PIMENTA, con piso de madera y luz natural, listo para un evento" loading="lazy" width="1200" height="1500">
     </a>
     <div class="ev-teaser-datos">
       <dl class="tabla-datos">
@@ -863,6 +863,17 @@
 </a>
 
 <!-- Visor para ver las fotos en grande -->
+<dialog class="elegir" id="elegir-horas" aria-labelledby="elegir-titulo">
+  <p class="indice">Reservar</p>
+  <h3 id="elegir-titulo">¿Cuántas horas necesitás?</h3>
+  <p class="elegir-texto">Se abre el calendario con la disponibilidad real. Después elegís las horas exactas.</p>
+  <div class="elegir-botones">
+    <button type="button" class="btn" data-rango="1-4">1 a 4 horas</button>
+    <button type="button" class="btn" data-rango="5-8">5 a 8 horas</button>
+    <button type="button" class="btn" data-rango="9-12">9 a 12 horas</button>
+  </div>
+  <button type="button" class="link elegir-cerrar">Cerrar</button>
+</dialog>
 <dialog id="visor" class="visor" aria-label="Foto ampliada">
   <img id="visor-img" src="" alt="">
   <p>Tocá en cualquier lado para cerrar</p>

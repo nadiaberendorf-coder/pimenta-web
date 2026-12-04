@@ -68,11 +68,13 @@
           '<span class="t-web">' + plata(t.web) + '</span>' +
           (ahorro > 0 ? '<span class="t-ahorro">Ahorrás ' + plata(ahorro) + '</span>' : '') +
           (t.horas > 1 ? '<span class="t-hora-eq">Te sale ' + plata(t.web / t.horas) + ' la hora</span>' : '') +
-          (i === mejor ? '<span class="t-mejor">Mejor precio por hora</span>' : '') + '</td>' +
+          (i === mejor ? '<span class="t-mejor">Mejor precio por hora</span>' : '') +
+          '<a href="#reservar" class="t-reservar" data-calendly data-horas="' + t.horas + '">Reservar ' + t.horas + ' h<span class="fl fl-ne">→</span></a>' + '</td>' +
       '</tr>';
     }).join("");
   }
   dibujarTabla();
+  document.querySelectorAll(".t-reservar").forEach(function (a) { a.addEventListener("click", abrirCalendly); });
 
   // Cuenta regresiva del precio web (solo si se cargó una fecha)
   var cuenta = document.getElementById("cuenta");
@@ -90,14 +92,40 @@
   if (cant && d.googleResenas) cant.hidden = false;
 
   /* --- Calendly: el calendario se abre encima de la página, sin salir de la web --- */
+  var turnos = d.calendlyTurnos || {};
+  var rangoDeHoras = function (h) { h = Number(h); return h >= 9 ? "9-12" : h >= 5 ? "5-8" : "1-4"; };
+  var elegir = document.getElementById("elegir-horas");
+  var abrirUrl = function (url, directo) {
+    url = url + (url.indexOf("?") > -1 ? "&" : "?") + "hide_gdpr_banner=1";
+    if (!directo && !window.PIMENTA_VISTA_PREVIA && window.Calendly && window.Calendly.initPopupWidget) { window.Calendly.initPopupWidget({ url: url }); return; }
+    window.open(url, "_blank", "noopener");
+  };
   var abrirCalendly = function (e) {
     if (!d.calendly) return;
+    var directo = e.currentTarget.getAttribute("data-calendly") === "directo";
+    var horas = e.currentTarget.getAttribute("data-horas");
+    // Si el botón ya sabe cuántas horas (tabla de tarifas), abre directo el turno correcto
+    if (horas && turnos[rangoDeHoras(horas)]) { e.preventDefault(); abrirUrl(turnos[rangoDeHoras(horas)], directo); return; }
+    // Si hay turnos por horas y existe el cuadro "¿Cuántas horas?", pregunta primero
+    if (elegir && turnos["1-4"] && turnos["5-8"] && turnos["9-12"]) {
+      e.preventDefault(); elegir.setAttribute("data-directo", directo ? "1" : "");
+      if (typeof elegir.showModal === "function") elegir.showModal(); else elegir.setAttribute("open", "");
+      return;
+    }
     var url = d.calendly + (d.calendly.indexOf("?") > -1 ? "&" : "?") + "hide_gdpr_banner=1";
     if (window.Calendly && window.Calendly.initPopupWidget) { e.preventDefault(); window.Calendly.initPopupWidget({ url: url }); return; }
     // si el widget no cargó (o estamos en la vista previa), se abre en una pestaña nueva
     if (window.PIMENTA_VISTA_PREVIA || e.currentTarget.getAttribute("data-calendly") === "directo") { e.preventDefault(); window.open(url, "_blank", "noopener"); }
   };
   document.querySelectorAll("[data-calendly]").forEach(function (a) { a.addEventListener("click", abrirCalendly); });
+  if (elegir) {
+    elegir.querySelectorAll("[data-rango]").forEach(function (b) {
+      b.addEventListener("click", function () { var directo = elegir.getAttribute("data-directo") === "1"; elegir.close ? elegir.close() : elegir.removeAttribute("open"); abrirUrl(turnos[b.getAttribute("data-rango")], directo); });
+    });
+    var cerrarElegir = elegir.querySelector(".elegir-cerrar");
+    if (cerrarElegir) cerrarElegir.addEventListener("click", function () { elegir.close ? elegir.close() : elegir.removeAttribute("open"); });
+    elegir.addEventListener("click", function (e) { if (e.target === elegir) { elegir.close ? elegir.close() : elegir.removeAttribute("open"); } });
+  }
 
   /* --- Tour 360°: se carga recién cuando lo piden, para que la web sea rápida --- */
   var tourBoton = document.getElementById("tour-boton");

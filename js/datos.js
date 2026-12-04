@@ -10,6 +10,13 @@ window.PIMENTA = {
   // ---------- CONTACTO ----------
   // Link de tu Calendly. Ejemplo: "https://calendly.com/pimenta-estudios/reserva"
   calendly: "https://calendly.com/pimentaestudios",
+  // Turnos de reserva según cuántas horas quiere la persona. Cada link abre
+  // directo el turno correcto de Calendly (con el formulario de reserva completo).
+  calendlyTurnos: {
+    "1-4":  "https://calendly.com/pimentaestudios/1234hs-estudio-ph-reserva",
+    "5-8":  "https://calendly.com/pimentaestudios/5678hs-estudio-ph-reserva",
+    "9-12": "https://calendly.com/pimentaestudios/912hs-estudio-ph-reserva"
+  },
   // Link para agendar una visita al estudio (15 min)
   visita: "https://calendly.com/pimentaestudios/visita",
   // Link para una reunión virtual de 15 min sobre el servicio de fotografía

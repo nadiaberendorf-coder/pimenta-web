@@ -15,7 +15,8 @@ Web de una sola página para PIMENTA Estudios (alquiler de estudio fotográfico 
 
 ## Dónde se ve
 
-Con GitHub Pages activado: https://nadiaberendorf-coder.github.io/pimenta-web/
+Dominio propio: https://pimentaestudios.com/ (dominio comprado en Canva, apuntado a GitHub Pages).
+Dirección técnica de respaldo: https://nadiaberendorf-coder.github.io/pimenta-web/
 
 ## Pendientes (en el orden que pidió Nadia)
 1. Correcciones de diseño y fotos de la página principal (Nadia manda más; galería: cambiar algunas fotos).

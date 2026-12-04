@@ -330,6 +330,15 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
 .galeria figure:hover figcaption { opacity: 1; transform: none; }
 .visor { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; text-align: center; }
 .visor::backdrop { background: rgba(22,22,22,.95); }
+.elegir { border: var(--hair); padding: 40px 32px 28px; background: var(--hueso); color: var(--tinta); width: min(92vw, 520px); text-align: left; }
+.elegir::backdrop { background: rgba(22,22,22,.6); }
+.elegir h3 { font-size: clamp(26px, 4vw, 34px); line-height: 1.05; letter-spacing: -.02em; margin: 8px 0 10px; font-weight: 500; }
+.elegir-texto { color: var(--gris); margin: 0 0 22px; max-width: 40ch; }
+.elegir-botones { display: grid; gap: 10px; margin-bottom: 18px; }
+.elegir-botones .btn { width: 100%; justify-content: space-between; }
+.t-reservar { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
+.t-reservar .fl { margin-left: 4px; }
+@media (min-width: 760px) { .elegir-botones { grid-template-columns: 1fr 1fr 1fr; } .elegir-botones .btn { justify-content: center; } }
 .visor img { max-width: 94vw; max-height: 84vh; object-fit: contain; margin: 0 auto; }
 .visor p { color: var(--gris); margin-top: 14px; }
 
