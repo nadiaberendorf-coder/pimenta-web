@@ -93,6 +93,13 @@ h2.display { font-family: var(--f-display); font-weight: 850; letter-spacing: -0
   transition: color var(--t) var(--ease);
 }
 .barra--clara { color: var(--hueso); }
+.barra--fondo { background: rgba(247,245,241,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: var(--hair); padding-top: 12px; padding-bottom: 12px; }
+.barra--fondo.barra--clara { background: rgba(22,22,22,.9); }
+/* En pantallas táctiles, que los links se puedan tocar con el dedo (44 px) */
+@media (hover: none) and (pointer: coarse) {
+  .link, .barra-reservar, .nav a, .t-reservar, .menu-boton { min-height: 44px; display: inline-flex; align-items: center; }
+  .acciones .link { padding-top: 6px; padding-bottom: 6px; }
+}
 .logo { font-family: var(--f-sans); font-size: 20px; font-weight: 500; letter-spacing: -0.045em; text-decoration: none; }
 .logo .nota { color: var(--azul); }
 .nav { display: none; }

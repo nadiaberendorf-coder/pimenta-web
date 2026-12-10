@@ -168,7 +168,13 @@
 
   /* --- Pestañas de "Todo incluido" --- */
   var tabs = document.querySelectorAll('.pestanas [role="tab"]');
-  tabs.forEach(function (tab) {
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var j = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[j].focus(); tabs[j].click();
+    });
     tab.addEventListener("click", function () {
       tabs.forEach(function (t) {
         var activo = t === tab;
@@ -254,6 +260,7 @@
         if (r.top <= 40 && r.bottom >= 40) clara = true;
       });
       barra.classList.toggle("barra--clara", clara);
+      barra.classList.toggle("barra--fondo", window.scrollY > 24);
       ocupado = false;
     };
     window.addEventListener("scroll", function () {
