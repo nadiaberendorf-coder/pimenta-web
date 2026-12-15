@@ -16,7 +16,7 @@ Web de una sola página para PIMENTA Estudios (alquiler de estudio fotográfico 
 ## Dónde se ve
 
 Dominio propio: https://pimentaestudios.com/ (dominio comprado en Canva, apuntado a GitHub Pages).
-Dirección técnica de respaldo: https://nadiaberendorf-coder.github.io/pimenta-web/
+Cómo se publica: cada cambio en `main` se copia solo a la rama `gh-pages` (eso lo hace `.github/workflows/publicar.yml`), y GitHub Pages muestra esa rama en el dominio. No hay que tocar nada: guardás en main y en 2 minutos está en la web.
 
 ## Pendientes (en el orden que pidió Nadia)
 1. Correcciones de diseño y fotos de la página principal (Nadia manda más; galería: cambiar algunas fotos).

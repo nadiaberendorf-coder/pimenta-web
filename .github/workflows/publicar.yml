@@ -1,29 +1,33 @@
-# Publica la web en GitHub Pages cada vez que main cambia.
+# Publica la web cada vez que main cambia: copia los archivos a la rama gh-pages,
+# que es la que GitHub Pages muestra en pimentaestudios.com.
 name: Publicar web
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      - name: Copiar la web a la rama gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          mkdir -p /tmp/salida
+          rsync -a --exclude .git --exclude .github --exclude README.md --exclude scratchpad ./ /tmp/salida/
+          echo "pimentaestudios.com" > /tmp/salida/CNAME
+          touch /tmp/salida/.nojekyll
+          cd /tmp/salida
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publicar ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
