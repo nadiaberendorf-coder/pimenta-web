@@ -1,3 +1,7 @@
+/* Si alguien entra por http://, lo mandamos a https:// (el candado) */
+if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location.hostname)) {
+  location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+}
 (function () {
   var d = window.PIMENTA || {};
 
