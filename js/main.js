@@ -134,36 +134,53 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
   /* --- Tour 360°: se carga recién cuando lo piden, para que la web sea rápida --- */
   var tourBoton = document.getElementById("tour-boton");
   var tourAbierto = false;
-  function abrirTour() {
+  // URL del tour, opcionalmente en una parada (kuula.co/share/<parada>/collection/<id>)
+  function urlTour(parada) {
+    var u = d.tour360 || "";
+    return parada ? u.replace("share/collection/", "share/" + parada + "/collection/") : u;
+  }
+  function abrirTour(parada) {
+    if (typeof parada !== "string") parada = "";
     if (!d.tour360) return;
-    if (window.PIMENTA_VISTA_PREVIA) { window.open(d.tour360, "_blank"); return; }
-    if (tourAbierto) { window.open(d.tour360, "_blank"); return; }
+    var url = urlTour(parada);
+    if (window.PIMENTA_VISTA_PREVIA) { window.open(url, "_blank"); return; }
+    var marco = document.getElementById("tour-marco");
+    if (!marco) { window.open(url, "_blank"); return; }
+    if (tourAbierto) {
+      var f0 = marco.querySelector("iframe");
+      if (f0 && parada) { f0.src = url; return; }
+      window.open(url, "_blank"); return;
+    }
     var f = document.createElement("iframe");
-    f.src = d.tour360;
+    f.src = url;
     f.title = "Tour virtual 360° de PIMENTA Estudios";
     f.allow = "xr-spatial-tracking; gyroscope; accelerometer; fullscreen";
     f.allowFullscreen = true;
-    var marco = document.getElementById("tour-marco");
     marco.innerHTML = "";
     marco.classList.add("tour-marco--activo");
     marco.appendChild(f);
     tourAbierto = true;
     if (tourBoton) tourBoton.textContent = "Abrir en pantalla completa ↗";
   }
+  var irAlTour = function (parada) {
+    var t = document.getElementById("tour");
+    if (!t) { window.open(urlTour(parada), "_blank"); return; }
+    t.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { abrirTour(parada); }, 600);
+  };
   if (tourBoton && d.tour360) {
-    tourBoton.addEventListener("click", abrirTour);
+    tourBoton.addEventListener("click", function () { abrirTour(""); });
     // si llegan desde otra página con #tour, se abre solo
-    if (location.hash === "#tour" && !window.PIMENTA_VISTA_PREVIA) setTimeout(abrirTour, 900);
-    var paradas = document.getElementById("paradas");
-    if (paradas) { paradas.style.cursor = "pointer"; paradas.addEventListener("click", abrirTour); }
-    // accesos al tour desde otras partes de la web
+    if (location.hash === "#tour" && !window.PIMENTA_VISTA_PREVIA) setTimeout(function () { abrirTour(""); }, 900);
+    // cada parada abre el tour en ese lugar
+    document.querySelectorAll("[data-parada]").forEach(function (b) {
+      b.addEventListener("click", function () { abrirTour(b.getAttribute("data-parada")); });
+    });
+    // accesos al tour desde otras partes de la web (links y la foto principal de la portada)
     document.querySelectorAll("[data-tour]").forEach(function (a) {
-      if (window.PIMENTA_VISTA_PREVIA) { a.href = d.tour360; a.target = "_blank"; a.rel = "noopener"; return; }
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        document.getElementById("tour").scrollIntoView({ behavior: "smooth", block: "start" });
-        setTimeout(abrirTour, 600);
-      });
+      var parada = a.getAttribute("data-tour") || "";
+      if (window.PIMENTA_VISTA_PREVIA && a.tagName === "A") { a.href = urlTour(parada); a.target = "_blank"; a.rel = "noopener"; return; }
+      a.addEventListener("click", function (e) { e.preventDefault(); irAlTour(parada); });
     });
   } else if (tourBoton) {
     document.getElementById("tour").hidden = true;
@@ -204,8 +221,9 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
     visor.addEventListener("click", function () { visor.close(); });
     // las fotos de la portada también se ven en grande
     document.querySelectorAll(".hf").forEach(function (f) {
-      f.setAttribute("role", "button"); f.tabIndex = 0; f.setAttribute("aria-label", "Ver la foto en grande");
-      var abrir = function () { var img = f.querySelector("img"); visorImg.src = img.currentSrc || img.src; visorImg.alt = img.alt; visor.showModal(); };
+      var esTour = f.hasAttribute("data-tour") && d.tour360;
+      f.setAttribute("role", "button"); f.tabIndex = 0; f.setAttribute("aria-label", esTour ? "Recorrer el estudio en 360°" : "Ver la foto en grande");
+      var abrir = function () { if (esTour) { irAlTour(f.getAttribute("data-tour") || ""); return; } var img = f.querySelector("img"); visorImg.src = img.currentSrc || img.src; visorImg.alt = img.alt; visor.showModal(); };
       f.addEventListener("click", abrir);
       f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
     });
@@ -307,7 +325,7 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
       }, { passive: true });
     }
     // fotos que se inclinan hacia el mouse
-    document.querySelectorAll(".hf-img, .ficha .foto, .galeria button").forEach(function (el) {
+    document.querySelectorAll(".hf-img, .galeria button").forEach(function (el) {
       el.addEventListener("mousemove", function (e) {
         var r = el.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -328,7 +346,7 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
       punto.style.transform = "translate(" + mx + "px," + my + "px)";
       cur.classList.add("cursor--visible");
       var t = e.target;
-      var sobre = t.closest ? t.closest("a, button, summary, [role=tab], [role=button], .galeria figure, .paradas li, .g-card, .marcas-lista li, .p-amb") : null;
+      var sobre = t.closest ? t.closest("a, button, summary, [role=tab], [role=button], .galeria figure, .paradas li") : null;
       var foto = t.closest ? t.closest(".galeria figure, .hf, .paradas li") : null;
       cur.classList.toggle("cursor--sobre", !!sobre);
       cur.classList.toggle("cursor--foto", !!foto);

@@ -141,7 +141,11 @@ h2.display { font-family: var(--f-display); font-weight: 850; letter-spacing: -0
 .hero-palabras .l5:hover .grado { transform: rotate(360deg); }
 
 .hf { position: relative; margin: 0; }
-.hf-img { display: block; width: 100%; height: 100%; overflow: hidden; background: var(--arena); }
+.hf-img { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--arena); }
+.hf-360 { position: absolute; left: 10px; bottom: 10px; z-index: 2; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; padding: 6px 9px; background: var(--hueso); color: var(--tinta); border: 1px solid var(--tinta); pointer-events: none; }
+.hf[data-tour] { cursor: pointer; }
+.hero-360, .hero-nota a { color: var(--tinta); text-decoration: none; border-bottom: 1px solid var(--tinta); padding-bottom: 1px; }
+.hero-360:hover, .hero-nota a:hover { color: var(--azul); border-color: var(--azul); }
 .hf img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.82) contrast(.94) brightness(1.03); transition: filter 1s var(--ease), transform 1.4s var(--ease); }
 .hf:hover img { filter: saturate(1) contrast(.97) brightness(1); transform: scale(1.04); }
 .hf figcaption { position: absolute; left: 0; top: calc(100% + 8px); white-space: nowrap; transition: color var(--t) var(--ease); }
@@ -159,7 +163,8 @@ h2.display { font-family: var(--f-display); font-weight: 850; letter-spacing: -0
 .hero-tira figcaption { white-space: normal; line-height: 1.45; }
 .hero-bajada { grid-column: 1 / 12; grid-row: 4; margin-top: 22px; font-size: 15px; line-height: 1.45; max-width: 38ch; }
 .hero-bajada span { color: var(--gris); }
-.hero-cta { grid-column: 1 / 13; grid-row: 5; margin-top: 26px; justify-self: start; font-weight: 500; font-size: 15px; letter-spacing: -0.01em; line-height: 1; padding-bottom: 7px; border-bottom: 1px solid var(--tinta); text-decoration: none; transition: border-color var(--t) var(--ease), color var(--t) var(--ease); }
+.hero-ctas { grid-column: 1 / 13; grid-row: 5; margin-top: 26px; justify-self: start; display: flex; gap: 28px; flex-wrap: wrap; align-items: baseline; }
+.hero-cta { font-weight: 500; font-size: 15px; letter-spacing: -0.01em; line-height: 1; padding-bottom: 7px; border-bottom: 1px solid var(--tinta); text-decoration: none; transition: border-color var(--t) var(--ease), color var(--t) var(--ease); }
 .hero-cta:hover { border-color: var(--azul); color: var(--tinta); }
 .hero-cta .fl { margin-left: .5em; }
 .hero-vertical { display: none; }
@@ -208,6 +213,24 @@ h2.display { font-family: var(--f-display); font-weight: 850; letter-spacing: -0
 
 /* ---------- Secciones y encabezados ---------- */
 .seccion { padding: var(--seccion) var(--margen); }
+.tour-sec { padding-top: 0; padding-bottom: 0; }
+.tour.tour-arriba { margin-top: 0; }
+.tour-video { display: block; position: relative; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; background: var(--arena); cursor: pointer; overflow: hidden; }
+.tour-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tour-video .tour-grados { position: absolute; left: 14px; bottom: 6px; margin: 0; color: var(--hueso); text-shadow: 0 1px 24px rgba(22,22,22,.35); font-size: clamp(64px, 16vw, 150px); }
+.tour-video-pie { position: absolute; left: 14px; top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--hueso); color: var(--tinta); padding: 9px 12px; }
+.tour-video:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+@media (min-width: 760px) { .tour-video { aspect-ratio: 3 / 2; max-height: 76vh; } .tour-video .tour-grados { left: 24px; bottom: 10px; } .tour-video-pie { left: auto; top: auto; right: 24px; bottom: 24px; } }
+.paradas button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.paradas button:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+.presenta-corta { padding-top: var(--seccion); }
+.opiniones-bloque { margin-top: var(--seccion); }
+.cab-sub { margin-bottom: 40px; }
+.h-sub { font-family: var(--f-sans); font-weight: 400; font-size: clamp(36px, 5.5vw, 88px); letter-spacing: -0.045em; line-height: .9; }
+.h-sub em { font-size: .92em; letter-spacing: -0.02em; }
+.eventos-linea { margin-top: 48px; border-top: var(--hair); padding-top: 18px; display: flex; gap: 12px 18px; flex-wrap: wrap; align-items: baseline; color: var(--gris); }
+.eventos-linea .indice { margin: 0; }
+.seccion-pagina { padding-top: 132px; }
 .piedra { background: var(--niebla); }
 .oscura { background: var(--tinta); color: var(--hueso); }
 .oscura .lista li, .oscura .pestanas { border-color: rgba(247,245,241,.18); }
@@ -500,7 +523,7 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
   .n2 { display: block; left: 0; top: 318px; }
   .n2 br { display: none; }
   .hero-bajada { display: none; }
-  .hero-cta { position: absolute; right: 0; bottom: 16px; margin: 0; z-index: 3; }
+  .hero-ctas { position: absolute; right: 0; bottom: 16px; margin: 0; z-index: 3; }
   .hero-vertical { display: flex; position: absolute; right: calc(20px - var(--margen)); top: 0; height: 100%; align-items: center; writing-mode: vertical-rl; font-size: 9.5px; }
   .hero-pie { height: 56px; padding: 0; margin: 0; align-items: center; }
   .hero-pie .p1 { grid-column: 1 / 4; }
@@ -638,43 +661,22 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
   .marcas .indice + .marcas-lista + .indice { margin-top: 0; }
 }
 
-/* ---------- Al pasar el mouse: cositas chicas y lentas ---------- */
+/* ---------- Al pasar el mouse: solo reacciona lo que se puede tocar ---------- */
 .fl { display: inline-block; transition: transform .6s var(--ease); }
 :is(a, button):hover .fl { transform: translateX(5px); }
 :is(a, button):hover .fl-ne { transform: translate(4px, -4px); }
 :is(a, button):hover .fl-n { transform: translateY(-4px); }
-.galeria figure:hover img, .ficha .foto:hover img { transform: scale(1.04); filter: saturate(1) contrast(.97) brightness(1); }
-.luz-hora::after { content: "°"; color: var(--azul); opacity: 0; margin-left: .06em; font-family: var(--f-sans); font-weight: 400; transition: opacity .6s var(--ease); }
-.luz-grid > div:hover .luz-hora::after { opacity: 1; }
-.specs div:hover dt, .ficha:hover h3 span, .cab:hover h2 em, .menu a:hover sup, .faq summary:hover::after { color: var(--azul); }
-.specs dt, .ficha h3 span, .cab h2 em, .menu sup { transition: color var(--t) var(--ease); }
-.lista li { transition: color var(--t) var(--ease), padding-left .6s var(--ease); }
-.lista li:hover { padding-left: 6px; }
-.tabla-precios tbody tr { transition: background-color .5s var(--ease); }
-.tabla-precios tbody tr:hover { background-color: rgba(22, 22, 22, .035); }
-.g-card { transition: background-color .5s var(--ease); }
-.g-card:hover { background: #e8eaed; }
-.g-cards + .g-cards { margin-top: 12px; }
+.galeria figure:hover img { transform: scale(1.04); filter: saturate(1) contrast(.97) brightness(1); }
+.menu a:hover sup, .faq summary:hover::after { color: var(--azul); }
+.menu sup { transition: color var(--t) var(--ease); }
 .repetida:hover .fila-a { animation-play-state: paused; }
-.pie-marca { transition: color 1.4s var(--ease); }
-.pie-marca:hover { color: var(--tinta); }
-.tour-grados { transition: transform 1.4s var(--ease); transform-origin: left center; }
-.tour-marco:hover .tour-grados { transform: rotate(-4deg); }
-.pasos li { transition: border-color var(--t) var(--ease); }
-.pasos li:hover { border-top-color: var(--azul); }
-
-/* ---------- Más cositas al pasar el mouse (portada y toda la página) ---------- */
-/* Portada: las fotos siguen al mouse, se inclinan hacia él y el resto se atenúa */
+.g-cards + .g-cards { margin-top: 12px; }
+/* Portada: las fotos (que se abren) siguen al mouse y se inclinan hacia él */
 .hero-stage { --mx: 0; --my: 0; }
 .hf-img { transition: opacity .8s var(--ease), transform .6s var(--ease); transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-.ficha .foto, .galeria button { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease); }
-/* el título ocupa todo el ancho: que no tape las fotos al pasar el mouse */
+.galeria button { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease); }
 .hero-palabras, .hero-palabras .l { pointer-events: none; }
 .hero-palabras .w { pointer-events: auto; }
-.hero-palabras .l { transition: transform .9s var(--ease); }
-.hero-palabras .l:hover { transform: translateX(12px); }
-.hero-palabras .l5 { transition: transform .9s var(--ease), letter-spacing 1s var(--ease); }
-.hero-palabras .l5:hover { transform: none; letter-spacing: 0; }
 .hf[role="button"] { cursor: zoom-in; }
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
   .hf { transition: transform 1s var(--ease); }
@@ -687,53 +689,15 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
   .hero-stage:has(.hf:hover) .hf:not(:hover) .hf-img { opacity: .45; }
   .hero-stage:has(.hf:hover) .hero-palabras { opacity: .8; }
 }
-/* Barra y títulos */
+/* Logo, paradas del tour y galería: todos abren algo */
 .logo .nota { display: inline-block; transition: transform 1.2s var(--ease); }
 .logo:hover .nota { transform: rotate(360deg); }
-.cab h2 { transition: letter-spacing 1s var(--ease); }
-.cab:hover h2 { letter-spacing: -0.03em; }
-.cab h2 .nota { display: inline-block; transition: transform .8s var(--ease); }
-.cab:hover h2 .nota { transform: scale(1.6) translateY(-.04em); }
-.cab .indice { transition: border-color var(--t) var(--ease); }
-.cab:hover .indice { border-top-color: var(--tinta); }
-/* Datos, fichas y listas */
-.specs dd { transition: transform .8s var(--ease); }
-.specs div:hover dd { transform: translateX(8px); }
-.ficha dl div, .tabla-datos div { transition: padding-left .6s var(--ease); }
-.ficha dl div:hover, .tabla-datos div:hover { padding-left: 8px; }
-.ficha dt, .tabla-datos dt { transition: color var(--t) var(--ease); }
-.ficha dl div:hover dt, .tabla-datos div:hover dt { color: var(--azul); }
-.luz-grid .luz-hora { transition: transform .8s var(--ease), color var(--t) var(--ease); }
-.luz-grid > div:hover .luz-hora { transform: translateX(8px); }
 .paradas figure { transition: transform .8s var(--ease); }
 .paradas li:hover figure { transform: translateY(-8px); }
-/* Galería: la foto que mirás se queda, el resto se atenúa */
 .galeria img { transition: transform 1.2s var(--ease), filter 1s var(--ease), opacity .8s var(--ease); }
 .galeria:has(figure:hover) figure:not(:hover) img { opacity: .55; }
-/* Tarifas */
-.t-web { transition: transform .6s var(--ease); }
-.tabla-precios tr:hover .t-web { transform: translateX(6px); }
-.t-ahorro { transition: color var(--t) var(--ease); }
-.tabla-precios tr:hover .t-ahorro { color: var(--azul); }
-.nada-aparte .nota { display: inline-block; transition: transform .8s var(--ease); }
-.nada-aparte:hover .nota { transform: scale(1.8); }
-/* Marcas, reseñas, pasos, preguntas, mapa, pie */
-.marcas-lista li { transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
-.marcas-lista li:hover { color: var(--azul); }
-.g-card { transition: background-color .5s var(--ease), transform .6s var(--ease); }
-.g-card:hover { transform: translateY(-4px); }
-.paso-num { transition: color 1s var(--ease); }
-.pasos li:hover .paso-num { color: var(--tinta); }
-.faq summary { transition: color var(--t) var(--ease), padding-left .5s var(--ease); }
-.faq summary:hover { padding-left: 8px; }
-.m-subte circle { transition: fill var(--t) var(--ease), stroke var(--t) var(--ease); }
-.m-subte circle:hover { fill: var(--azul); stroke: var(--azul); }
-.m-pin rect { transform-box: fill-box; transform-origin: center; transition: transform .8s var(--ease); }
-.mapa:hover .m-pin rect { transform: scale(1.5); }
-.pie-marca { transition: color 1.4s var(--ease), letter-spacing 1.4s var(--ease); }
-.pie-marca:hover { letter-spacing: .04em; }
-.btn { transition: background var(--t) var(--ease), color var(--t) var(--ease), letter-spacing .6s var(--ease); }
-.btn:hover { letter-spacing: .14em; }
+.faq summary { transition: color var(--t) var(--ease); }
+.btn { transition: background var(--t) var(--ease), color var(--t) var(--ease); }
 /* Cursor propio: un punto y el ° de PIMENTA que lo sigue (solo con mouse) */
 .cursor { position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none; opacity: 0; transition: opacity .4s var(--ease); }
 .cursor--visible { opacity: 1; }
