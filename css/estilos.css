@@ -216,7 +216,8 @@ h2.display { font-family: var(--f-display); font-weight: 850; letter-spacing: -0
 .tour-sec { padding-top: 0; padding-bottom: 0; }
 .tour.tour-arriba { margin-top: 0; }
 .tour-video { display: block; position: relative; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; background: var(--arena); cursor: pointer; overflow: hidden; }
-.tour-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tour-video img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.tour-video:hover img { transform: scale(1.02); }
 .tour-video .tour-grados { position: absolute; left: 14px; bottom: 6px; margin: 0; color: var(--hueso); text-shadow: 0 1px 24px rgba(22,22,22,.35); font-size: clamp(64px, 16vw, 150px); }
 .tour-video-pie { position: absolute; left: 14px; top: 14px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--hueso); color: var(--tinta); padding: 9px 12px; }
 .tour-video:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
