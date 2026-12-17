@@ -30,3 +30,4 @@ Cómo se publica: cada cambio en `main` se copia solo a la rama `gh-pages` (eso 
 9. Fotos de recepción, cocina, privado y balcones (Nadia ya se agendó sacarlas).
 10. Nombres reales para testimonios de WhatsApp si se vuelven a usar (hoy la web muestra solo 10 reseñas de Google).
 11. Más adelante: sección propia para Noches PIMENTA. (Open Studio no existe más.)
+12. Grabar un video corto del recorrido del estudio (vacío, con luz de mañana) para la portada: Nadia dijo que lo van a hacer más adelante. Hasta entonces el bloque 360 lleva una foto.
