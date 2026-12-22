@@ -471,9 +471,10 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
   .contacto div { grid-template-columns: 6.5rem 1fr; padding: 12px 0; }
 }
 @media (min-width: 1080px) {
-  .nav { display: flex; gap: 28px; }
+  .nav { display: flex; gap: 20px; }
   .menu-boton { display: none; }
 }
+@media (min-width: 1200px) { .nav { gap: 28px; } }
 
 /* Portada en compu: collage absoluto sobre la grilla de 12 */
 @media (min-width: 900px) {
