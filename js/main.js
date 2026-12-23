@@ -61,11 +61,15 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
     return (m < 0 || t.web / t.horas < tarifas[m].web / tarifas[m].horas) ? i : m;
   }, -1);
 
+  // Seña como fracción (de "70%" sale 0.7). Si está escrita en pesos, no se calcula.
+  var senaPct = /^\s*(\d+(?:[.,]\d+)?)\s*%\s*$/.exec(d.sena || "");
+  var senaFrac = senaPct ? parseFloat(senaPct[1].replace(",", ".")) / 100 : 0;
   function dibujarTabla() {
     if (!cuerpo) return;
     cuerpo.innerHTML = tarifas.map(function (t, i) {
       var lista = t.lista;
       var ahorro = lista - t.web;
+      var sena = senaFrac > 0 && senaFrac < 1 ? Math.round(t.web * senaFrac) : 0;
       return '<tr' + (i === mejor ? ' class="fila-top"' : '') + '>' +
         '<td class="t-horas">' + t.horas + '<small>' + (t.horas === 1 ? 'hora' : 'horas') + '</small></td>' +
         '<td>' + (ahorro > 0 ? '<span class="t-lista">Lista ' + plata(lista) + '</span>' : '') +
@@ -73,12 +77,16 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
           (ahorro > 0 ? '<span class="t-ahorro">Ahorrás ' + plata(ahorro) + '</span>' : '') +
           (t.horas > 1 ? '<span class="t-hora-eq">Te sale ' + plata(t.web / t.horas) + ' la hora</span>' : '') +
           (i === mejor ? '<span class="t-mejor">Mejor precio por hora</span>' : '') +
+          (sena ? '<span class="t-sena"><span>Seña ' + d.sena.replace(/\s+/g, "") + ': ' + plata(sena) + '</span> <span>Saldo el día: ' + plata(t.web - sena) + '</span></span>' : '') +
           '<a href="#reservar" class="t-reservar" data-calendly data-horas="' + t.horas + '">Reservar ' + t.horas + ' h<span class="fl fl-ne">→</span></a>' + '</td>' +
       '</tr>';
     }).join("");
   }
   dibujarTabla();
   document.querySelectorAll(".t-reservar").forEach(function (a) { a.addEventListener("click", abrirCalendly); });
+  // "Desde $X la hora" en la portada: el precio web del paquete más chico (1 hora), sale solo de la tabla
+  var desde = tarifas.reduce(function (m, t) { return (!m || t.horas < m.horas) ? t : m; }, null);
+  if (desde) document.querySelectorAll(".hero-desde").forEach(function (el) { el.textContent = plata(desde.web) + (desde.horas > 1 ? " las " + desde.horas + " horas" : ""); });
 
   // Cuenta regresiva del precio web (solo si se cargó una fecha)
   var cuenta = document.getElementById("cuenta");
@@ -134,12 +142,23 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
   /* --- Tour 360°: se carga recién cuando lo piden, para que la web sea rápida --- */
   var tourBoton = document.getElementById("tour-boton");
   var tourAbierto = false;
-  function abrirTour() {
+  // URL del tour, opcionalmente en una parada (kuula.co/share/<parada>/collection/<id>)
+  function urlTour(parada) {
+    var u = d.tour360 || "";
+    return parada ? u.replace("share/collection/", "share/" + parada + "/collection/") : u;
+  }
+  function abrirTour(parada) {
+    if (typeof parada !== "string") parada = "";
     if (!d.tour360) return;
-    if (window.PIMENTA_VISTA_PREVIA) { window.open(d.tour360, "_blank"); return; }
-    if (tourAbierto) { window.open(d.tour360, "_blank"); return; }
+    var url = urlTour(parada);
+    if (window.PIMENTA_VISTA_PREVIA) { window.open(url, "_blank"); return; }
+    if (tourAbierto) {
+      var f0 = document.querySelector("#tour-marco iframe");
+      if (f0 && parada) { f0.src = url; return; }
+      window.open(url, "_blank"); return;
+    }
     var f = document.createElement("iframe");
-    f.src = d.tour360;
+    f.src = url;
     f.title = "Tour virtual 360° de PIMENTA Estudios";
     f.allow = "xr-spatial-tracking; gyroscope; accelerometer; fullscreen";
     f.allowFullscreen = true;
@@ -150,24 +169,29 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
     tourAbierto = true;
     if (tourBoton) tourBoton.textContent = "Abrir en pantalla completa ↗";
   }
+  // baja hasta el tour y lo abre (en una parada si se la pasan)
+  function irAlTour(parada) {
+    document.getElementById("tour").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { abrirTour(parada || ""); }, 600);
+  }
   if (tourBoton && d.tour360) {
     tourBoton.addEventListener("click", abrirTour);
     // si llegan desde otra página con #tour, se abre solo
     if (location.hash === "#tour" && !window.PIMENTA_VISTA_PREVIA) setTimeout(abrirTour, 900);
-    var paradas = document.getElementById("paradas");
-    if (paradas) { paradas.style.cursor = "pointer"; paradas.addEventListener("click", abrirTour); }
-    // accesos al tour desde otras partes de la web
-    document.querySelectorAll("[data-tour]").forEach(function (a) {
-      if (window.PIMENTA_VISTA_PREVIA) { a.href = d.tour360; a.target = "_blank"; a.rel = "noopener"; return; }
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        document.getElementById("tour").scrollIntoView({ behavior: "smooth", block: "start" });
-        setTimeout(abrirTour, 600);
-      });
+    // cada parada entra al tour en ese lugar
+    document.querySelectorAll("[data-parada]").forEach(function (b) {
+      b.addEventListener("click", function () { abrirTour(b.getAttribute("data-parada")); });
+    });
+    // accesos al tour desde otras partes de la web (links; la foto principal de la portada se maneja con el visor)
+    document.querySelectorAll("a[data-tour]").forEach(function (a) {
+      var parada = a.getAttribute("data-tour") || "";
+      if (window.PIMENTA_VISTA_PREVIA) { a.href = urlTour(parada); a.target = "_blank"; a.rel = "noopener"; return; }
+      a.addEventListener("click", function (e) { e.preventDefault(); irAlTour(parada); });
     });
   } else if (tourBoton) {
     document.getElementById("tour").hidden = true;
-    document.querySelectorAll("[data-tour]").forEach(function (a) { a.remove(); });
+    document.querySelectorAll("a[data-tour]").forEach(function (a) { a.remove(); });
+    document.querySelectorAll(".hf-360").forEach(function (s) { s.remove(); });
   }
 
   /* --- Pestañas de "Todo incluido" --- */
@@ -204,8 +228,12 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
     visor.addEventListener("click", function () { visor.close(); });
     // las fotos de la portada también se ven en grande
     document.querySelectorAll(".hf").forEach(function (f) {
-      f.setAttribute("role", "button"); f.tabIndex = 0; f.setAttribute("aria-label", "Ver la foto en grande");
-      var abrir = function () { var img = f.querySelector("img"); visorImg.src = img.currentSrc || img.src; visorImg.alt = img.alt; visor.showModal(); };
+      var esTour = f.hasAttribute("data-tour") && d.tour360;
+      f.setAttribute("role", "button"); f.tabIndex = 0; f.setAttribute("aria-label", esTour ? "Recorrer el estudio en 360°" : "Ver la foto en grande");
+      var abrir = function () {
+        if (esTour) { irAlTour(f.getAttribute("data-tour") || ""); return; }
+        var img = f.querySelector("img"); visorImg.src = img.currentSrc || img.src; visorImg.alt = img.alt; visor.showModal();
+      };
       f.addEventListener("click", abrir);
       f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
     });
@@ -307,7 +335,7 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
       }, { passive: true });
     }
     // fotos que se inclinan hacia el mouse
-    document.querySelectorAll(".hf-img, .ficha .foto, .galeria button").forEach(function (el) {
+    document.querySelectorAll(".hf-img, .galeria button").forEach(function (el) {
       el.addEventListener("mousemove", function (e) {
         var r = el.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -328,12 +356,12 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
       punto.style.transform = "translate(" + mx + "px," + my + "px)";
       cur.classList.add("cursor--visible");
       var t = e.target;
-      var sobre = t.closest ? t.closest("a, button, summary, [role=tab], [role=button], .galeria figure, .paradas li, .g-card, .marcas-lista li, .p-amb") : null;
+      var sobre = t.closest ? t.closest("a, button, summary, [role=tab], [role=button], .galeria figure, .paradas li") : null;
       var foto = t.closest ? t.closest(".galeria figure, .hf, .paradas li") : null;
       cur.classList.toggle("cursor--sobre", !!sobre);
       cur.classList.toggle("cursor--foto", !!foto);
       cur.classList.toggle("cursor--oculto", t.tagName === "IFRAME");
-      if (foto) aro.setAttribute("data-texto", foto.closest(".paradas") ? "360°" : "+");
+      if (foto) aro.setAttribute("data-texto", foto.closest(".paradas") || foto.hasAttribute("data-tour") ? "360°" : "+");
     }, { passive: true });
     document.documentElement.addEventListener("mouseleave", function () { cur.classList.remove("cursor--visible"); });
     (function seguir() {
