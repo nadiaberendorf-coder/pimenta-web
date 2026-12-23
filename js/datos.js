@@ -3,7 +3,8 @@
   DATOS DE PIMENTA — el único archivo que hay que tocar
   para cambiar contacto, precios y promo.
   Escribí cada dato ENTRE LAS COMILLAS y guardá el archivo.
-  Si un dato queda vacío (""), la web muestra [completar].
+  Si un dato queda vacío (""), la web deja lo que ya tiene escrito
+  en la página (el último valor que cargamos): no quedan huecos.
   ============================================================
 */
 window.PIMENTA = {
