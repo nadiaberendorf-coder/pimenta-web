@@ -24,9 +24,10 @@ Cómo se publica: cada cambio en `main` se copia solo a la rama `gh-pages` (eso 
 3. Revisión celular, sección por sección.
 4. Eventos: armar la página completa (propuesta v2: más venta, un bloque por tipo). Nadia pidió fotos de eventos a 4 personas que hicieron eventos: hacer seguimiento.
 5. Logos de las marcas: los busca Claude en internet (hace falta habilitar internet en el entorno de la sesión) o Nadia sube archivos.
-6. Dominio (comprado en Canva): registros DNS → GitHub Pages.
-7. Publicar: Settings → Pages → Source "GitHub Actions" (2 clics de Nadia) y disparar la publicación.
+6. ✓ Hecho (15/12/2026). Dominio pimentaestudios.com: DNS en Canva → GitHub Pages, con HTTPS. Opcional: tildar "Enforce HTTPS" en Settings → Pages.
+7. ✓ Hecho. Cada push a `main` publica solo (workflow → rama `gh-pages`). Se publica únicamente cuando Nadia dice "publicá".
 8. Rutina automática de precios mensual: definir planilla, día y hora, después de publicar.
 9. Fotos de recepción, cocina, privado y balcones (Nadia ya se agendó sacarlas).
 10. Nombres reales para testimonios de WhatsApp si se vuelven a usar (hoy la web muestra solo 10 reseñas de Google).
 11. Más adelante: sección propia para Noches PIMENTA. (Open Studio no existe más.)
+12. Grabar un video corto del recorrido del estudio (vacío, con luz de mañana) para la portada: Nadia dijo que lo van a hacer más adelante.
