@@ -116,8 +116,8 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
     if (!d.calendly) return;
     var directo = e.currentTarget.getAttribute("data-calendly") === "directo";
     var horas = e.currentTarget.getAttribute("data-horas");
-    // Si el botón ya sabe cuántas horas (tabla de tarifas), abre directo el turno correcto
-    if (horas && turnos[rangoDeHoras(horas)]) { e.preventDefault(); abrirUrl(turnos[rangoDeHoras(horas)], directo); return; }
+    // Si el botón ya sabe cuántas horas (tabla de tarifas), abre el turno correcto con esas horas ya marcadas
+    if (horas && turnos[rangoDeHoras(horas)]) { e.preventDefault(); abrirUrl(turnos[rangoDeHoras(horas)] + "?duration=" + Number(horas) * 60, directo); return; }
     // Si hay turnos por horas y existe el cuadro "¿Cuántas horas?", pregunta primero
     if (elegir && turnos["1-4"] && turnos["5-8"] && turnos["9-12"]) {
       e.preventDefault(); elegir.setAttribute("data-directo", directo ? "1" : "");
@@ -171,7 +171,10 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
     if (tourBoton) tourBoton.textContent = "Abrir en pantalla completa ↗";
   }
   // con teclado, el foco sigue desde el tour (no desde donde se tocó)
-  function enfocarTour(marco) { marco.tabIndex = -1; marco.focus({ preventScroll: true }); }
+  function enfocarTour(marco) {
+    marco.tabIndex = -1; marco.focus({ preventScroll: true });
+    if (matchMedia("(max-width: 759px)").matches) marco.scrollIntoView({ behavior: "smooth", block: "center" }); // en el celular se ve el tour entero
+  }
   // baja hasta el tour y lo abre (en una parada si se la pasan)
   var irTimer;
   function irAlTour(parada) {
@@ -228,15 +231,38 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
   var visorImg = document.getElementById("visor-img");
   var hayVisor = !!(visor && visor.showModal);
   if (hayVisor) {
-    document.querySelectorAll(".galeria button, .destacados button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var img = b.querySelector("img");
-        visorImg.src = img.currentSrc || img.src;
-        visorImg.alt = img.alt;
-        visor.showModal();
+    // cada galería es una serie: con el visor abierto se pasa de foto deslizando o con las flechas
+    var pista = document.getElementById("visor-pista");
+    var serie = [], actual = 0, tacto = null;
+    var mostrar = function (i) {
+      actual = (i + serie.length) % serie.length;
+      var img = serie[actual];
+      visorImg.src = img.currentSrc || img.src;
+      visorImg.alt = img.alt;
+    };
+    document.querySelectorAll(".galeria, .destacados").forEach(function (g) {
+      var imgs = Array.prototype.slice.call(g.querySelectorAll("button img"));
+      g.querySelectorAll("button").forEach(function (b, i) {
+        b.addEventListener("click", function () {
+          serie = imgs; mostrar(i);
+          if (pista) pista.textContent = "Deslizá para ver otra · tocá para cerrar";
+          visor.showModal();
+        });
       });
     });
+    visor.addEventListener("touchstart", function (e) { tacto = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+    visor.addEventListener("touchend", function (e) {
+      if (!tacto) return;
+      var dx = e.changedTouches[0].clientX - tacto.x, dy = e.changedTouches[0].clientY - tacto.y; tacto = null;
+      if (Math.abs(dx) > 40 && serie.length > 1) { e.preventDefault(); mostrar(actual + (dx < 0 ? 1 : -1)); }
+      // el toque cierra acá mismo: después de deslizar, el navegador puede no mandar el "click"
+      else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) { e.preventDefault(); visor.close(); }
+    });
+    visor.addEventListener("keydown", function (e) {
+      if (serie.length > 1 && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); mostrar(actual + (e.key === "ArrowRight" ? 1 : -1)); }
+    });
     visor.addEventListener("click", function () { visor.close(); });
+    visor.addEventListener("close", function () { serie = []; if (pista) pista.textContent = "Tocá en cualquier lado para cerrar"; });
   }
   // las fotos de la portada: la principal abre el tour, las demás se ven en grande
   document.querySelectorAll(".hf").forEach(function (f) {
@@ -250,6 +276,36 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
       f.addEventListener("click", abrir);
       f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
   });
+
+  /* --- Plano en grande: el mismo dibujo, para recorrer con el dedo --- */
+  var planoGrande = document.getElementById("plano-grande");
+  var planoAbrir = document.getElementById("plano-abrir");
+  if (planoGrande && planoGrande.showModal && planoAbrir) {
+    var lienzo = planoGrande.querySelector(".plano-lienzo");
+    var abrirPlano = function () {
+      if (!lienzo.firstChild) {
+        var copia = document.querySelector(".plano svg").cloneNode(true);
+        copia.removeAttribute("aria-labelledby"); copia.setAttribute("aria-label", "Plano de PIMENTA Estudios");
+        copia.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+        lienzo.appendChild(copia);
+      }
+      planoGrande.showModal();
+      lienzo.scrollLeft = (lienzo.scrollWidth - lienzo.clientWidth) / 2;
+    };
+    planoAbrir.addEventListener("click", abrirPlano);
+    document.querySelector(".plano svg").addEventListener("click", function () { if (planoAbrir.offsetParent) abrirPlano(); });
+    planoGrande.querySelector("button").addEventListener("click", function () { planoGrande.close(); });
+    planoGrande.addEventListener("click", function (e) { if (e.target === planoGrande) planoGrande.close(); });
+  } else if (planoAbrir) { planoAbrir.hidden = true; }
+
+  /* --- En el celular, el botón de WhatsApp se corre mientras pasa sobre los precios --- */
+  var flotante = document.querySelector(".whatsapp");
+  var tablaPrecios = document.querySelector(".tabla-precios");
+  if (flotante && tablaPrecios && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      flotante.classList.toggle("whatsapp--corrido", es[es.length - 1].isIntersecting);
+    }, { rootMargin: "-80% 0px 0px 0px" }).observe(tablaPrecios);
+  }
 
   /* --- Menú del celular --- */
   var boton = document.getElementById("menu-boton");

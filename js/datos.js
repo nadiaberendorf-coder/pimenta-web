@@ -29,7 +29,7 @@ window.PIMENTA = {
   // Mail de contacto
   mail: "holapimenta@gmail.com",
   // Link del tour virtual 360°
-  tour360: "https://kuula.co/share/collection/7Dlsd?logo=-1&info=0&fs=1&vr=0&zoom=1&gyro=0&initload=0&thumbs=1&inst=es",
+  tour360: "https://kuula.co/share/collection/7Dlsd?logo=-1&info=0&fs=1&vr=0&zoom=1&gyro=0&initload=1&thumbs=1&inst=es",
   // ---------- GOOGLE ----------
   // Link a tus reseñas de Google (el de "Escribir una reseña" o el de Maps)
   google: "https://maps.app.goo.gl/WNk3tJEqBnYM6PEH6",

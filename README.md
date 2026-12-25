@@ -31,3 +31,9 @@ Cómo se publica: cada cambio en `main` se copia solo a la rama `gh-pages` (eso 
 10. Nombres reales para testimonios de WhatsApp si se vuelven a usar (hoy la web muestra solo 10 reseñas de Google).
 11. Más adelante: sección propia para Noches PIMENTA. (Open Studio no existe más.)
 12. Grabar un video corto del recorrido del estudio (vacío, con luz de mañana) para la portada: Nadia dijo que lo van a hacer más adelante.
+13. Datos que solo sabe Nadia (la web y el formulario de reserva no coinciden, o falta el dato):
+    - Cama: la web dice $35.000 y el formulario $30.000. Sábanas almendra: algodón en la web, seda en el formulario.
+    - Infinito: cuándo se cobra por metro (lo avisa el formulario, la web no) y si el naranja sigue disponible.
+    - Si hay ascensor, y dónde se puede parar para bajar equipos.
+    - Seña al cancelar: los Términos dicen que queda a favor y no se devuelve; la web no lo aclara.
+    - Eventos: "barra" figura incluida y también como algo que se suma.

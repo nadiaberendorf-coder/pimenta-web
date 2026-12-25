@@ -8,7 +8,7 @@
   --hueso: #F7F5F1;   /* fondo principal */
   --niebla: #EFECE6;  /* bloques alternos */
   --arena: #E2DED6;   /* bandas, fondos de imagen */
-  --gris: #8C877F;    /* texto secundario */
+  --gris: #6B665F;    /* texto secundario */
   --tinta: #161616;   /* texto principal y bloques plenos */
   --azul: #2141FF;    /* solo notas al margen */
   --hair: 1px solid rgba(22, 22, 22, .14);
@@ -275,7 +275,7 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
 .tour-marco:focus { outline: none; }
 .tour-marco:focus-visible { outline: 2px solid var(--azul); outline-offset: 4px; }
 .tour-grados { font-family: var(--f-sans); font-weight: 500; font-size: clamp(72px, 18vw, 180px); letter-spacing: -0.06em; line-height: .85; color: var(--arena); margin: 8px 0 -0.18em; }
-.paradas { list-style: none; padding: 0 0 6px; margin: 0 calc(var(--margen) * -1); display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.paradas { scroll-padding-left: var(--margen); list-style: none; padding: 0 0 6px; margin: 0 calc(var(--margen) * -1); display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .paradas::-webkit-scrollbar { display: none; }
 .paradas li { flex: 0 0 62vw; scroll-snap-align: start; }
 .paradas li:first-child { margin-left: var(--margen); }
@@ -360,7 +360,7 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
 .t-reservar .fl { margin-left: 4px; }
 @media (min-width: 760px) { .elegir-botones { grid-template-columns: 1fr 1fr 1fr; } .elegir-botones .btn { justify-content: center; } }
 .visor img { max-width: 94vw; max-height: 84vh; object-fit: contain; margin: 0 auto; }
-.visor p { color: var(--gris); margin-top: 14px; }
+.visor p { color: #A8A29A; margin-top: 14px; }
 
 /* ---------- 05 Reservar ---------- */
 .pasos { list-style: none; padding: 0; display: grid; margin-bottom: 48px; }
@@ -621,7 +621,7 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
 .g-stars { color: #FBBC04; font-size: 15px; letter-spacing: .05em; line-height: 1; }
 .g-stars-grande { font-size: 22px; }
 .g-meta { font-family: var(--f-sans); font-size: 14px; color: #5f6368; }
-.g-cards { list-style: none; padding: 0 var(--margen) 6px; margin: 0 calc(var(--margen) * -1); display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.g-cards { scroll-padding-left: var(--margen); list-style: none; padding: 0 var(--margen) 6px; margin: 0 calc(var(--margen) * -1); display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .g-cards::-webkit-scrollbar { display: none; }
 .g-card { flex: 0 0 280px; scroll-snap-align: start; background: #f1f3f4; border-radius: 8px; padding: 16px; display: grid; gap: 8px; align-content: start; font-family: var(--f-sans); }
 .g-top { display: grid; grid-template-columns: 36px 1fr 20px; gap: 10px; align-items: center; }
@@ -767,3 +767,38 @@ html.cursor-propio:has(dialog[open]), html.cursor-propio:has(dialog[open]) * { c
 
 /* En pantallas de 900 a 1099 px la foto 002 pisa el borde de abajo de la principal: el sello 360° va arriba */
 @media (min-width: 900px) and (max-width: 1099px) { .hf-360 { top: 10px; bottom: auto; } }
+
+/* ---------- Repaso en celular (25/12/2026) ---------- */
+html:has(dialog[open]) { overflow: hidden; }
+.visor { touch-action: pinch-zoom; }
+.elegir-cerrar, .plano-abrir, .plano-grande .link { background: none; border: 0; padding-left: 0; padding-right: 0; color: var(--tinta); cursor: pointer; }
+.elegir-cerrar::before, .elegir-cerrar::after, .plano-abrir::before, .plano-abrir::after, .plano-grande .link::before, .plano-grande .link::after { bottom: 10px; }
+.hero-nota a { white-space: nowrap; }
+.tarifas-otras { margin-top: 14px; font-size: 15px; }
+.plano-abrir { display: none; }
+.plano-grande { border: 0; padding: 16px; background: var(--niebla); color: var(--tinta); width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; }
+.plano-grande[open] { display: grid; grid-template-rows: 1fr auto; gap: 8px; justify-items: start; }
+.plano-grande::backdrop { background: rgba(22,22,22,.6); }
+.plano-lienzo { overflow: auto; width: 100%; height: 100%; min-height: 0; overscroll-behavior: contain; }
+.plano-lienzo svg { display: block; width: 900px; max-width: none; height: auto; font-family: var(--f-mono); }
+@media (max-width: 759px) {
+  .hero-bajada { margin-top: 38px; }
+  .t-hora-eq, .t-mejor, .t-sena { font-size: 13px; letter-spacing: .02em; }
+  .fila-top td:first-child { box-shadow: -12px 0 0 var(--niebla); }
+  .fila-top td:last-child { box-shadow: 12px 0 0 var(--niebla); }
+  .plano-abrir { display: inline-flex; }
+  .marcas-lista:first-of-type { grid-template-columns: repeat(3, 1fr); }
+  .m-nombres text { font-size: 11px; letter-spacing: .02em; }
+  .m-subte text { font-size: 11.5px; }
+  .m-pin text { font-size: 12px; }
+  .m-pin .m-chico { font-size: 11px; }
+  .whatsapp { transition: opacity .2s, visibility .2s; }
+  .whatsapp--corrido { opacity: 0; visibility: hidden; }
+  /* zonas de toque más altas, sin cambiar el dibujo */
+  .hero-cta, .contacto dd a, .pie-datos a { position: relative; }
+  .hero-cta::before, .contacto dd a::before, .pie-datos a::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  /* menú: entra entero también en pantallas bajas */
+  .menu { justify-content: flex-start; overflow-y: auto; }
+  .menu a:first-child { margin-top: auto; }
+  .menu a { font-size: clamp(28px, min(12vw, 6vh), 72px); }
+}
