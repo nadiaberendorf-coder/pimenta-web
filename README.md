@@ -32,7 +32,8 @@ Cómo se publica: cada cambio en `main` se copia solo a la rama `gh-pages` (eso 
 11. Más adelante: sección propia para Noches PIMENTA. (Open Studio no existe más.)
 12. Grabar un video corto del recorrido del estudio (vacío, con luz de mañana) para la portada: Nadia dijo que lo van a hacer más adelante.
 13. Datos que solo sabe Nadia (la web y el formulario de reserva no coinciden, o falta el dato):
-    - Cama: la web dice $35.000 y el formulario $30.000. Sábanas almendra: algodón en la web, seda en el formulario.
+    - Cama: sale $35.000 (confirmado por Nadia el 25/12/2026; la web ya lo dice). Falta cambiarlo en la pregunta "CAMA…" de los 3 formularios de Calendly, que todavía dicen $30.000.
+    - Sábanas almendra: algodón en la web, seda en el formulario.
     - Infinito: cuándo se cobra por metro (lo avisa el formulario, la web no) y si el naranja sigue disponible.
     - Si hay ascensor, y dónde se puede parar para bajar equipos.
     - Seña al cancelar: los Términos dicen que queda a favor y no se devuelve; la web no lo aclara.
