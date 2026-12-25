@@ -15,18 +15,17 @@
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="PIMENTA Estudios">
   <meta property="og:title" content="Eventos | PIMENTA Estudios · Hasta 100 personas, todo incluido">
-  <meta property="og:description" content="Una sola tarifa, todo incluido: 150 m² con luz natural, equipos, infinito, mobiliario y asistencia. Av. Callao 194, CABA.">
+  <meta property="og:description" content="Ferias, showrooms, talleres, cumpleaños y cenas en 150 m² de luz natural en Congreso. Contanos tu evento y te armamos un presupuesto a medida.">
   <meta property="og:url" content="https://pimentaestudios.com/eventos.html">
-  <meta property="og:image" content="https://pimentaestudios.com/fotos/compartir.jpg">
+  <meta property="og:image" content="https://pimentaestudios.com/fotos/compartir-eventos.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Espacio de PIMENTA Estudios con piso de madera, ventanales y luz natural">
+  <meta property="og:image:alt" content="Mesa y sillas frente al ventanal en arco de PIMENTA Estudios">
   <meta name="twitter:card" content="summary_large_image">
 
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="letras/inter-tight.woff2" crossorigin>
+  <link rel="stylesheet" href="css/letras.css">
   <link rel="stylesheet" href="css/estilos.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -47,7 +46,7 @@
     <a href="index.html#contacto">Contacto</a>
   </nav>
   <div class="barra-der">
-    <a href="index.html#reservar" class="barra-reservar">(Reservar →)</a>
+    <a href="index.html#contacto" data-link="whatsapp" data-evento data-msg="Hola PIMENTA, quiero un presupuesto para un evento." class="barra-reservar">(Presupuesto →)</a>
     <button id="menu-boton" class="menu-boton" aria-expanded="false" aria-controls="menu">Menú</button>
   </div>
 </header>
@@ -72,7 +71,7 @@
 <section id="eventos" class="seccion">
   <header class="cab">
     <p class="indice">(01) — Eventos</p>
-    <h2>Eventos con <em>luz propia</em><span class="nota">.</span></h2>
+    <h1>Eventos con <em>luz propia</em><span class="nota">.</span></h1>
     <p class="cab-texto">150 m² de luz natural en pleno Congreso, para hasta 100 personas. Vos traés la idea: el sonido, las luces, la vajilla, la barra y la asistencia ya están.</p>
   </header>
   <dl class="specs">
@@ -126,9 +125,9 @@
   <div class="cta-fila">
     <p class="cta-texto">Contanos tu evento y te armamos un presupuesto a medida.</p>
     <div class="acciones">
-      <a href="index.html#contacto" data-link="whatsapp" data-msg="Hola PIMENTA, quiero un presupuesto para un evento." class="btn">Pedir presupuesto →</a>
+      <a href="index.html#contacto" data-link="whatsapp" data-evento data-msg="Hola PIMENTA, quiero un presupuesto para un evento." class="btn">Pedir presupuesto →</a>
       <a href="index.html#contacto" data-link="visita" class="link">Agendar visita ↗</a>
-      <a href="mailto:holapimenta@gmail.com" data-link="mail" class="link">Mandar un mail ↗</a>
+      <a href="mailto:holapimenta@gmail.com" data-link="mail" data-evento class="link">Mandar un mail ↗</a>
     </div>
   </div>
 </section>
@@ -169,7 +168,7 @@
 <div class="grano" aria-hidden="true"></div>
 
 <!-- Botón flotante de WhatsApp (visible en toda la página) -->
-<a href="https://wa.me/5491124845148" target="_blank" rel="noopener" data-link="whatsapp" class="whatsapp" aria-label="Escribinos por WhatsApp">
+<a href="https://wa.me/5491124845148" target="_blank" rel="noopener" data-link="whatsapp" data-evento data-msg="Hola PIMENTA, quiero consultar por un evento." class="whatsapp" aria-label="Escribinos por WhatsApp">
   <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.2-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 5 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6l-.6-.3z"/></svg>
 </a>
 

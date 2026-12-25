@@ -12,6 +12,9 @@ Web de una sola página para PIMENTA Estudios (alquiler de estudio fotográfico 
 - `fotos/` → las fotos. Leé `fotos/LEEME.md`.
 - `img/` → logo y favicon (el plano va dibujado dentro de `index.html`).
 - `css/estilos.css` → colores y diseño. Los colores están arriba de todo.
+- `letras/` y `css/letras.css` → las tipografías, guardadas en la propia web.
+- `404.html` → lo que se ve si alguien entra a una dirección que no existe.
+- `herramientas/escribir-precios.js` → copia los precios de `js/datos.js` adentro de `index.html` para que los lean los buscadores. Corre solo al publicar: los precios se siguen cambiando únicamente en `js/datos.js`.
 
 ## Dónde se ve
 
@@ -21,7 +24,7 @@ Cómo se publica: cada cambio en `main` se copia solo a la rama `gh-pages` (eso 
 ## Pendientes (en el orden que pidió Nadia)
 1. Correcciones de diseño y fotos de la página principal (Nadia manda más; galería: cambiar algunas fotos).
 2. Mobiliario: propuesta de cómo mostrar fotos del mobiliario y los equipos en "Todo incluido" (las fotos de producto están en el PDF de la web vieja).
-3. Revisión celular, sección por sección.
+3. ✓ Hecho (25/12/2026). Revisión celular, sección por sección.
 4. Eventos: armar la página completa (propuesta v2: más venta, un bloque por tipo). Nadia pidió fotos de eventos a 4 personas que hicieron eventos: hacer seguimiento.
 5. Logos de las marcas: los busca Claude en internet (hace falta habilitar internet en el entorno de la sesión) o Nadia sube archivos.
 6. ✓ Hecho (15/12/2026). Dominio pimentaestudios.com: DNS en Canva → GitHub Pages, con HTTPS. Opcional: tildar "Enforce HTTPS" en Settings → Pages.

@@ -55,8 +55,8 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-siz
   font-family: var(--f-display); font-stretch: 62%; font-variation-settings: "wdth" 62;
   font-weight: 850; text-transform: uppercase; line-height: .85; letter-spacing: -0.01em;
 }
-h2 { font-family: var(--f-sans); font-weight: 400; font-size: clamp(44px, 7vw, 120px); letter-spacing: -0.045em; line-height: .9; }
-h2 em { font-size: .92em; letter-spacing: -0.02em; }
+h2, .cab h1 { font-family: var(--f-sans); font-weight: 400; font-size: clamp(44px, 7vw, 120px); letter-spacing: -0.045em; line-height: .9; }
+h2 em, .cab h1 em { font-size: .92em; letter-spacing: -0.02em; }
 h2.display { font-family: var(--f-display); font-weight: 850; letter-spacing: -0.01em; line-height: .85; font-size: clamp(72px, 15vw, 240px); }
 .micro, .indice, .hero-nota, .hero-vertical, .hero-pie, figcaption, .p-pie, .pie-foto, .specs dt, .ficha dt, .tabla-datos dt, .contacto dt, .subtit,
 .nav a, .barra-reservar, .menu-boton, .btn, .link, .pestanas button, .tabla-precios th, .pie-datos,
@@ -347,7 +347,11 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
   position: absolute; left: 10px; bottom: 10px; margin: 0; color: var(--hueso); pointer-events: none;
   opacity: 0; transform: translateY(6px); transition: opacity var(--t) var(--ease), transform var(--t) var(--ease);
 }
-.galeria figure:hover figcaption { opacity: 1; transform: none; }
+.galeria figure:hover figcaption, .galeria figure:focus-within figcaption { opacity: 1; transform: none; }
+/* en el celular no hay mouse: los rótulos quedan a la vista, sobre una sombra suave para que se lean */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .galeria figcaption { opacity: 1; transform: none; left: 0; right: 0; bottom: 0; padding: 36px 10px 10px; background: linear-gradient(transparent, rgba(22,22,22,.62)); }
+}
 .visor { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; text-align: center; }
 .visor::backdrop { background: rgba(22,22,22,.95); }
 .elegir { border: var(--hair); padding: 40px 32px 28px; background: var(--hueso); color: var(--tinta); width: min(92vw, 520px); text-align: left; }
@@ -445,7 +449,7 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
 
   .cab { grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); margin-bottom: 96px; align-items: end; }
   .cab .indice { grid-column: 1 / -1; }
-  .cab h2 { grid-column: 1 / 9; }
+  .cab h2, .cab h1 { grid-column: 1 / 9; }
   .cab-texto { grid-column: 9 / 13; }
   .fichas { grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); }
   .fichas .ficha:nth-child(1) { grid-column: 1 / 7; }
@@ -772,7 +776,10 @@ html.cursor-propio:has(dialog[open]), html.cursor-propio:has(dialog[open]) * { c
 html:has(dialog[open]) { overflow: hidden; }
 .visor { touch-action: pinch-zoom; }
 .elegir-cerrar, .plano-abrir, .plano-grande .link { background: none; border: 0; padding-left: 0; padding-right: 0; color: var(--tinta); cursor: pointer; }
-.elegir-cerrar::before, .elegir-cerrar::after, .plano-abrir::before, .plano-abrir::after, .plano-grande .link::before, .plano-grande .link::after { bottom: 10px; }
+/* solo donde el link mide 44 px de alto (pantallas táctiles); con mouse, la raya quedaba tachando la palabra */
+@media (hover: none) and (pointer: coarse) {
+  .elegir-cerrar::before, .elegir-cerrar::after, .plano-abrir::before, .plano-abrir::after, .plano-grande .link::before, .plano-grande .link::after { bottom: 10px; }
+}
 .hero-nota a { white-space: nowrap; }
 .tarifas-otras { margin-top: 14px; font-size: 15px; }
 .plano-abrir { display: none; }
@@ -802,3 +809,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .menu a:first-child { margin-top: auto; }
   .menu a { font-size: clamp(28px, min(12vw, 6vh), 72px); }
 }
+
+/* ---------- Aviso si el calendario no abre (va por encima de Calendly) ---------- */
+.aviso { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 10000; margin: 0 auto; max-width: 460px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 18px; background: var(--tinta); color: var(--hueso); font-size: 15px; line-height: 1.35; }
+.aviso a { display: block; padding: 4px 0 8px; color: inherit; text-underline-offset: 3px; }
+.aviso button { flex: none; width: 44px; height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 22px; cursor: pointer; }

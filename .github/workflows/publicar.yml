@@ -15,13 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Escribir los precios de js/datos.js en index.html
+        run: node herramientas/escribir-precios.js
       - name: Copiar la web a la rama gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           mkdir -p /tmp/salida
-          rsync -a --exclude .git --exclude .github --exclude README.md --exclude scratchpad ./ /tmp/salida/
+          rsync -a --exclude .git --exclude .github --exclude README.md --exclude herramientas --exclude scratchpad ./ /tmp/salida/
           echo "pimentaestudios.com" > /tmp/salida/CNAME
           touch /tmp/salida/.nojekyll
           cd /tmp/salida

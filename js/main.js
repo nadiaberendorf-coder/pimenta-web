@@ -33,9 +33,14 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
   // Links: si el dato está cargado, el link apunta ahí; si no, lleva a Contacto
   document.querySelectorAll("[data-link]").forEach(function (el) {
     var url = links[el.getAttribute("data-link")];
-    // mensaje de WhatsApp distinto según desde dónde escriben
-    if (url && el.getAttribute("data-link") === "whatsapp" && el.getAttribute("data-msg")) {
-      url = "https://wa.me/" + d.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(el.getAttribute("data-msg"));
+    // mensaje de WhatsApp distinto según desde dónde escriben; con data-evento va el pedido de presupuesto para completar
+    var evento = el.hasAttribute("data-evento") && d.mensajeEvento;
+    var msg = evento || el.getAttribute("data-msg");
+    if (url && el.getAttribute("data-link") === "whatsapp" && msg) {
+      url = "https://wa.me/" + d.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
+    }
+    if (url && el.getAttribute("data-link") === "mail" && evento) {
+      url += "?subject=" + encodeURIComponent("Presupuesto para un evento") + "&body=" + encodeURIComponent(evento.replace(/\n/g, "\r\n"));
     }
     if (url) {
       el.href = url;
@@ -52,41 +57,11 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
     if (links[el.getAttribute("data-si-falta")]) el.remove();
   });
 
-  /* --- Tabla de precios --- */
-  var plata = function (n) { return "$" + Math.round(n).toLocaleString("es-AR"); };
+  /* --- Tabla de precios (la arma js/precios.js; en index.html ya viene escrita) --- */
+  var precios = window.PIMENTA_PRECIOS && window.PIMENTA_PRECIOS(d);
   var cuerpo = document.getElementById("tabla-precios");
-  var tarifas = d.tarifas || [];
-  // la fila con mejor precio por hora se destaca sola
-  var mejor = tarifas.reduce(function (m, t, i) {
-    return (m < 0 || t.web / t.horas < tarifas[m].web / tarifas[m].horas) ? i : m;
-  }, -1);
-
-  // Seña como fracción (de "70%" sale 0.7). Si está escrita en pesos, no se calcula.
-  var senaPct = /^\s*(\d+(?:[.,]\d+)?)\s*%\s*$/.exec(d.sena || "");
-  var senaFrac = senaPct ? parseFloat(senaPct[1].replace(",", ".")) / 100 : 0;
-  function dibujarTabla() {
-    if (!cuerpo) return;
-    cuerpo.innerHTML = tarifas.map(function (t, i) {
-      var lista = t.lista;
-      var ahorro = lista - t.web;
-      var sena = senaFrac > 0 && senaFrac < 1 ? Math.round(t.web * senaFrac) : 0;
-      return '<tr' + (i === mejor ? ' class="fila-top"' : '') + '>' +
-        '<td class="t-horas">' + t.horas + '<small>' + (t.horas === 1 ? 'hora' : 'horas') + '</small></td>' +
-        '<td>' + (ahorro > 0 ? '<span class="t-lista">Lista ' + plata(lista) + '</span>' : '') +
-          '<span class="t-web">' + plata(t.web) + '</span>' +
-          (ahorro > 0 ? '<span class="t-ahorro">Ahorrás ' + plata(ahorro) + '</span>' : '') +
-          (t.horas > 1 ? '<span class="t-hora-eq">Te sale ' + plata(t.web / t.horas) + ' la hora</span>' : '') +
-          (i === mejor ? '<span class="t-mejor">Mejor precio por hora</span>' : '') +
-          (sena ? '<span class="t-sena"><span>Seña ' + d.sena.replace(/\s+/g, "") + ': ' + plata(sena) + '</span> <span>Saldo el día: ' + plata(t.web - sena) + '</span></span>' : '') +
-          '<a href="#reservar" class="t-reservar" data-calendly data-horas="' + t.horas + '">Reservar ' + t.horas + ' h<span class="fl fl-ne">→</span></a>' + '</td>' +
-      '</tr>';
-    }).join("");
-  }
-  dibujarTabla();
-  document.querySelectorAll(".t-reservar").forEach(function (a) { a.addEventListener("click", abrirCalendly); });
-  // "Desde $X la hora" en la portada: el precio web del paquete más chico (1 hora), sale solo de la tabla
-  var desde = tarifas.reduce(function (m, t) { return (!m || t.horas < m.horas) ? t : m; }, null);
-  if (desde) document.querySelectorAll(".hero-desde").forEach(function (el) { el.textContent = plata(desde.web) + (desde.horas > 1 ? " las " + desde.horas + " horas" : " la hora"); });
+  if (precios && cuerpo && precios.filas.length) cuerpo.innerHTML = precios.filas.join("");
+  if (precios && precios.desde) document.querySelectorAll(".hero-desde").forEach(function (el) { el.textContent = precios.desde; });
 
   // Cuenta regresiva del precio web (solo si se cargó una fecha)
   var cuenta = document.getElementById("cuenta");
@@ -107,10 +82,32 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
   var turnos = d.calendlyTurnos || {};
   var rangoDeHoras = function (h) { h = Number(h); return h >= 9 ? "9-12" : h >= 5 ? "5-8" : "1-4"; };
   var elegir = document.getElementById("elegir-horas");
+  // Si el calendario no aparece, ofrecemos WhatsApp. El aviso se va solo cuando Calendly avisa que cargó.
+  var aviso, avisoTimer;
+  var sacarAviso = function () { clearTimeout(avisoTimer); if (aviso) { aviso.remove(); aviso = null; } };
+  var esperarCalendario = function (ms) {
+    sacarAviso();
+    if (!d.whatsapp) return;
+    avisoTimer = setTimeout(function () {
+      // Va adentro de la ventana de Calendly: mientras está abierta, todo lo de afuera no se puede tocar
+      var ventana = document.querySelector(".calendly-overlay");
+      if (ms && !ventana) return; // ya la cerraron
+      aviso = document.createElement("div");
+      aviso.className = "aviso"; aviso.setAttribute("role", "status");
+      aviso.innerHTML = '<p>¿No se abrió el calendario? <a target="_blank" rel="noopener">Escribinos por WhatsApp</a></p><button type="button" aria-label="Cerrar este aviso">×</button>';
+      aviso.querySelector("a").href = "https://wa.me/" + d.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hola PIMENTA, quiero reservar y no se me abre el calendario. Día y horas: ");
+      aviso.querySelector("button").addEventListener("click", sacarAviso);
+      (ventana || document.body).appendChild(aviso);
+    }, ms);
+  };
+  window.addEventListener("message", function (e) {
+    if (e.origin === "https://calendly.com" && e.data && String(e.data.event).indexOf("calendly.") === 0) sacarAviso();
+  });
   var abrirUrl = function (url, directo) {
     url = url + (url.indexOf("?") > -1 ? "&" : "?") + "hide_gdpr_banner=1";
-    if (!directo && !window.PIMENTA_VISTA_PREVIA && window.Calendly && window.Calendly.initPopupWidget) { window.Calendly.initPopupWidget({ url: url }); return; }
+    if (!directo && !window.PIMENTA_VISTA_PREVIA && window.Calendly && window.Calendly.initPopupWidget) { window.Calendly.initPopupWidget({ url: url }); esperarCalendario(12000); return; }
     window.open(url, "_blank", "noopener");
+    if (!window.PIMENTA_VISTA_PREVIA) esperarCalendario(0);
   };
   var abrirCalendly = function (e) {
     if (!d.calendly) return;

@@ -38,6 +38,9 @@ window.PIMENTA = {
   googleResenas: "",
   // Mensaje que aparece escrito cuando alguien toca el botón de WhatsApp
   mensajeWhatsapp: "¡Hola PIMENTA! Quiero consultar por el alquiler del estudio.",
+  // Mensaje para pedir presupuesto de un evento: la persona solo completa los renglones.
+  // Cada \n es un renglón nuevo. Se usa en WhatsApp y en el mail de la página de eventos.
+  mensajeEvento: "Hola PIMENTA, quiero un presupuesto para un evento.\n\nTipo de evento: \nFecha: \nHorario (con armado y desarme): \nPersonas (contando al equipo): \nExtras (catering, DJ, deco, fotos): ",
 
   // ---------- RESERVA ----------
   // Seña para confirmar. Ejemplo: "50%" o "$40.000"
