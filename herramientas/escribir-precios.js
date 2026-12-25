@@ -10,7 +10,9 @@ const leer = (f) => fs.readFileSync(path.join(raiz, f), "utf8");
 const web = { window: {} };
 vm.runInNewContext(leer("js/datos.js") + "\n" + leer("js/precios.js"), web);
 const d = web.window.PIMENTA, tarifas = d.tarifas || [];
-if (!tarifas.length || !tarifas.every((t) => t.horas > 0 && t.web > 0)) throw new Error("Falta algún precio en js/datos.js");
+// Si un precio está mal escrito, no se publica nada y queda la web anterior
+const bien = (n) => Number.isInteger(n) && n >= 1000;
+if (!tarifas.length || !tarifas.every((t) => t.horas > 0 && bien(t.web) && (!t.lista || bien(t.lista)))) throw new Error("Hay un precio mal escrito en js/datos.js: va sin puntos ni signo, por ejemplo 79000");
 const p = web.window.PIMENTA_PRECIOS(d);
 
 let html = leer("index.html");
@@ -21,6 +23,7 @@ const cambiar = (busca, pone, que) => {
 
 cambiar(/(<tbody id="tabla-precios">)[\s\S]*?<\/tbody>/, (_, a) => a + "\n          " + p.filas.join("\n          ") + "\n        </tbody>", "la tabla de precios");
 cambiar(/(<span class="hero-desde">)[^<]*(<\/span>)/g, (_, a, z) => a + p.desde + z, "el precio de la portada");
+if (d.sena) cambiar(/(<span data-texto="sena">)[^<]*(<\/span>)/g, (_, a, z) => a + d.sena + z, "la seña");
 cambiar(/(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/, (_, a, json, z) => {
   const negocio = JSON.parse(json), valores = tarifas.map((t) => t.web);
   negocio.priceRange = p.plata(Math.min(...valores)) + " a " + p.plata(Math.max(...valores));

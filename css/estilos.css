@@ -347,10 +347,11 @@ figcaption, .pie-foto { margin-top: 10px; text-wrap: balance; }
   position: absolute; left: 10px; bottom: 10px; margin: 0; color: var(--hueso); pointer-events: none;
   opacity: 0; transform: translateY(6px); transition: opacity var(--t) var(--ease), transform var(--t) var(--ease);
 }
-.galeria figure:hover figcaption, .galeria figure:focus-within figcaption { opacity: 1; transform: none; }
+.galeria figure:hover figcaption { opacity: 1; transform: none; }
+.galeria button:focus-visible + figcaption { opacity: 1; transform: none; }
 /* en el celular no hay mouse: los rótulos quedan a la vista, sobre una sombra suave para que se lean */
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .galeria figcaption { opacity: 1; transform: none; left: 0; right: 0; bottom: 0; padding: 36px 10px 10px; background: linear-gradient(transparent, rgba(22,22,22,.62)); }
+  .galeria figcaption { opacity: 1; transform: none; left: 0; right: 0; bottom: 0; padding: 36px 10px 10px; background: linear-gradient(transparent, rgba(22,22,22,.6) 36px, rgba(22,22,22,.74)); }
 }
 .visor { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; text-align: center; }
 .visor::backdrop { background: rgba(22,22,22,.95); }
@@ -813,4 +814,6 @@ html:has(dialog[open]) { overflow: hidden; }
 /* ---------- Aviso si el calendario no abre (va por encima de Calendly) ---------- */
 .aviso { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 10000; margin: 0 auto; max-width: 460px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 18px; background: var(--tinta); color: var(--hueso); font-size: 15px; line-height: 1.35; }
 .aviso a { display: block; padding: 4px 0 8px; color: inherit; text-underline-offset: 3px; }
+html.cursor-propio .aviso { cursor: auto !important; }
+html.cursor-propio .aviso a, html.cursor-propio .aviso button { cursor: pointer !important; }
 .aviso button { flex: none; width: 44px; height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 22px; cursor: pointer; }

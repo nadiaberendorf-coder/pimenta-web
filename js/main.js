@@ -97,7 +97,9 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
       aviso.innerHTML = '<p>¿No se abrió el calendario? <a target="_blank" rel="noopener">Escribinos por WhatsApp</a></p><button type="button" aria-label="Cerrar este aviso">×</button>';
       aviso.querySelector("a").href = "https://wa.me/" + d.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hola PIMENTA, quiero reservar y no se me abre el calendario. Día y horas: ");
       aviso.querySelector("button").addEventListener("click", sacarAviso);
-      (ventana || document.body).appendChild(aviso);
+      // antes de la × de Calendly, para que también se llegue con el teclado
+      if (ventana) ventana.insertBefore(aviso, ventana.querySelector(".calendly-popup-close"));
+      else document.body.appendChild(aviso);
     }, ms);
   };
   window.addEventListener("message", function (e) {
@@ -106,8 +108,10 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
   var abrirUrl = function (url, directo) {
     url = url + (url.indexOf("?") > -1 ? "&" : "?") + "hide_gdpr_banner=1";
     if (!directo && !window.PIMENTA_VISTA_PREVIA && window.Calendly && window.Calendly.initPopupWidget) { window.Calendly.initPopupWidget({ url: url }); esperarCalendario(12000); return; }
-    window.open(url, "_blank", "noopener");
-    if (!window.PIMENTA_VISTA_PREVIA) esperarCalendario(0);
+    // sin "noopener" para saber si la pestaña se abrió (con esa opción el navegador no lo dice)
+    var pestana = window.open(url, "_blank");
+    if (pestana) pestana.opener = null;
+    else if (!window.PIMENTA_VISTA_PREVIA) esperarCalendario(0);
   };
   var abrirCalendly = function (e) {
     if (!d.calendly) return;
