@@ -35,6 +35,8 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
     var url = links[el.getAttribute("data-link")];
     // mensaje de WhatsApp distinto según desde dónde escriben; con data-evento va el pedido de presupuesto para completar
     var evento = el.hasAttribute("data-evento") && d.mensajeEvento;
+    // data-evento="Taller o clase" deja escrito el tipo de evento
+    if (evento && el.getAttribute("data-evento")) evento = evento.replace("Tipo de evento: ", "Tipo de evento: " + el.getAttribute("data-evento"));
     var msg = evento || el.getAttribute("data-msg");
     if (url && el.getAttribute("data-link") === "whatsapp" && msg) {
       url = "https://wa.me/" + d.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
@@ -241,7 +243,7 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
       visorImg.src = img.currentSrc || img.src;
       visorImg.alt = img.alt;
     };
-    document.querySelectorAll(".galeria, .destacados").forEach(function (g) {
+    document.querySelectorAll(".galeria, .destacados, .ev-fotos, .ev-tipos").forEach(function (g) {
       var imgs = Array.prototype.slice.call(g.querySelectorAll("button img"));
       g.querySelectorAll("button").forEach(function (b, i) {
         b.addEventListener("click", function () {
@@ -329,7 +331,7 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
 
   /* --- Aparición suave al hacer scroll (solo lo que está más abajo de la primera pantalla) --- */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var revelables = document.querySelectorAll(".cab, .presenta-texto, .presenta-acciones, .specs, .ficha, .plano-bloque > *, .tour, .luz, .panel, .pestanas, .tarifas > *, .condiciones, .evento, .galeria figure, .pasos li, .calendly, .visita, .faq, .ubicacion > *, .contacto");
+  var revelables = document.querySelectorAll(".cab, .presenta-texto, .presenta-acciones, .specs, .ficha, .plano-bloque > *, .tour, .luz, .panel, .pestanas, .tarifas > *, .condiciones, .evento, .galeria figure, .ev-tipo, .pasos li, .calendly, .visita, .faq, .ubicacion > *, .contacto");
   if ("IntersectionObserver" in window && !reduce) {
     var obs = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {

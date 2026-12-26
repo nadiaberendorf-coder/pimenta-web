@@ -817,3 +817,25 @@ html:has(dialog[open]) { overflow: hidden; }
 html.cursor-propio .aviso { cursor: auto !important; }
 html.cursor-propio .aviso a, html.cursor-propio .aviso button { cursor: pointer !important; }
 .aviso button { flex: none; width: 44px; height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 22px; cursor: pointer; }
+
+/* ---------- Eventos: tipos, barra y opiniones ---------- */
+.nada-salvo { margin-top: 12px; font-family: var(--f-serif); font-style: italic; font-size: 1.15rem; line-height: 1.25; color: var(--gris); max-width: 28ch; }
+.tabla-datos .nota-mini { font-size: 1rem; }
+.ev-fotos button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.ev-tipos { list-style: none; padding: 0; margin: 0; display: grid; gap: 48px; }
+.ev-tipo { display: grid; justify-items: start; align-content: start; }
+.ev-tipo .foto { display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; cursor: zoom-in; }
+.ev-tipo .foto:hover img { transform: scale(1.04); filter: saturate(1) contrast(.97) brightness(1); }
+.ev-tipo h3 { font-family: var(--f-sans); font-size: 24px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; margin: 16px 0 8px; }
+.ev-tipo p { color: var(--gris); max-width: 40ch; margin-bottom: 14px; }
+@media (min-width: 620px) { .ev-tipos { grid-template-columns: 1fr 1fr; column-gap: var(--gutter); } }
+@media (min-width: 760px) {
+  .pasos-4 { grid-template-columns: 1fr 1fr; margin-bottom: 0; }
+  .pasos-4 li { align-content: start; }
+  .dos-col-par { grid-template-columns: 1fr 1fr; }
+  .g-cards-dos, .g-cards.g-cards-dos { grid-template-columns: repeat(2, minmax(0, 420px)); }
+}
+@media (min-width: 1080px) {
+  .ev-tipos, .pasos-4 { grid-template-columns: repeat(4, 1fr); }
+  .ev-tipo { grid-template-rows: auto auto 1fr auto; }
+}
