@@ -351,10 +351,10 @@ if (location.protocol === "http:" && /(^|\.)pimentaestudios\.com$/.test(location
   var fecha = document.getElementById("hero-fecha");
   if (fecha) { var hoy = new Date(); fecha.textContent = hoy.getFullYear() + "/" + ("0" + (hoy.getMonth() + 1)).slice(-2); }
 
-  /* --- Barra: se aclara cuando pasa por encima del bloque oscuro de contacto --- */
+  /* --- Barra: toma fondo al bajar, y se aclara cuando pasa por encima del bloque oscuro de contacto --- */
   var barra = document.querySelector(".barra");
   var oscuras = document.querySelectorAll(".oscura");
-  if (barra && oscuras.length) {
+  if (barra) {
     var ocupado = false;
     var pintarBarra = function () {
       var clara = false;
